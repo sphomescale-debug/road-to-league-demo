@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road To League Registration Mockup</title>
+<style>
+:root{--n:#12204c;--g:#d5b45e;--bg:#f5f7fb;--c:#fff;--t:#172033;--m:#6d7686;--b:#dde3ee}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--t)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:18px}
+.top{background:var(--n);color:white;border-radius:16px;padding:15px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:9}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border:2px solid var(--g);border-radius:50%;display:grid;place-items:center;font-weight:700}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{border:1px solid #ffffff40;background:transparent;color:white;border-radius:9px;padding:8px 10px}.tabs button.on{background:var(--g);color:#172033}
+.page{display:none}.page.on{display:block}.card{background:white;border:1px solid var(--b);border-radius:16px;padding:20px;margin-top:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}.visual{min-height:300px;background:linear-gradient(135deg,#12204c,#2b3e7f);color:white;display:grid;place-items:center;text-align:center;padding:30px}.copy{padding:34px}
+h1,h2,h3{margin-top:0}.muted{color:var(--m)}.ey{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--m)}
+.btn{border:1px solid var(--b);background:white;border-radius:11px;padding:11px 15px}.primary{background:var(--g);border-color:var(--g);font-weight:700}.navnext{background:var(--n);color:white;border-color:var(--n)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.step,.stat{border:1px solid var(--b);border-radius:12px;padding:13px}.done{background:#eef8f1}.current{background:#fff8e7;border-color:#e5cb83}.locked{opacity:.5}
+.field{margin-bottom:13px}label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid var(--b);border-radius:10px;padding:10px;background:white}
+.upload{border:1px dashed #b8c1d2;border-radius:12px;padding:18px;text-align:center;background:#fafbfe}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.status{display:inline-block;border-radius:999px;background:#eef1f7;padding:6px 10px;font-size:12px;font-weight:700}.ok{background:#e9f6ed;color:#19713d}.warn{background:#fff4d8;color:#936800}.danger{background:#fdeaea;color:#9a2a2a}
+.actions,.navfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}.player{border:1px solid var(--b);border-radius:11px;padding:11px;margin-top:9px;display:flex;justify-content:space-between;gap:10px}.note{background:#fff8e7;border:1px solid #e6ce8e;border-radius:11px;padding:13px;margin-top:14px}.hidden{display:none}
+.sidegrid{display:grid;grid-template-columns:230px 1fr;gap:16px}.side{background:white;border:1px solid var(--b);border-radius:16px;padding:14px;height:max-content}.side button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px;border-radius:8px}.side button.on{background:#f0f3f8}
+#toast{position:fixed;right:18px;bottom:18px;background:#101a36;color:white;padding:11px 14px;border-radius:10px;z-index:20}
+@media(max-width:820px){.hero,.sidegrid{grid-template-columns:1fr}.g5{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}.top{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div class="brand"><div class="logo">TTL</div><div><b>ROAD TO LEAGUE</b><div style="font-size:12px;opacity:.7">Interactive Mockup</div></div></div>
+  <div class="tabs" id="tabs">
+    <button class="on">1 Landing</button><button>2 Team Application</button><button>3 Review</button><button>4 Dashboard</button><button>5 Players</button><button>6 Final Roster</button>
+  </div>
+</div>
+
+<section class="page on">
+  <div class="card hero"><div class="visual"><div><div style="font-size:70px">◉</div><b>Hero / Key Visual</b><div style="font-size:13px;opacity:.7">ใช้ภาพจริงหลัง CI ผ่านอนุมัติ</div></div></div>
+  <div class="copy"><div class="ey">ROAD TO LEAGUE</div><h1 style="font-size:40px">เส้นทางสู่<br>THAILAND LEAGUE</h1><p class="muted">สมัครทีมเพื่อเข้าร่วม Road To League และคัดเลือกเข้าสู่ Thailand League</p><button class="btn primary" onclick="go(1)">สมัครเข้าร่วม Road To League</button></div></div>
+  <div class="card"><h3>ขั้นตอนการสมัคร</h3><div class="grid g5">
+    <div class="step current"><b>1 สมัครทีม</b><div class="muted">ข้อมูลทีม + หนังสือรับรอง</div></div>
+    <div class="step"><b>2 ตรวจสิทธิ์</b><div class="muted">ฝ่ายจัดตรวจคุณสมบัติ</div></div>
+    <div class="step"><b>3 นักกีฬา</b><div class="muted">5–6 คน</div></div>
+    <div class="step"><b>4 Roster</b><div class="muted">ตรวจและล็อกรายชื่อ</div></div>
+    <div class="step"><b>5 Road To</b><div class="muted">พร้อมแข่งขัน</div></div>
+  </div></div>
+  <div class="navfoot"><span></span><button class="btn navnext" onclick="go(1)">ต่อไป →</button></div>
+</section>
+
+<section class="page">
+  <div class="card"><div class="row"><div><div class="ey">STEP 1 OF 5</div><h2>Team Application</h2></div><span class="status">DRAFT</span></div>
+  <div class="grid g2">
+    <div class="field"><label>ชื่อทีมภาษาไทย *</label><input value="ราชบุรี ตะกร้อ คลับ"></div>
+    <div class="field"><label>ชื่อทีมภาษาอังกฤษ *</label><input value="Ratchaburi Takraw Club"></div>
+    <div class="field"><label>ชื่อย่อทีม</label><input value="RBTC"></div>
+    <div class="field"><label>จังหวัด *</label><select><option>ราชบุรี</option><option>ชลบุรี</option></select></div>
+    <div class="field"><label>ผู้แทนทีม *</label><input value="นางสาวตัวอย่าง ผู้ประสานงาน"></div>
+    <div class="field"><label>เบอร์โทร *</label><input value="081-234-5678"></div>
+    <div class="field"><label>อีเมล *</label><input value="club@example.com"></div>
+    <div class="field"><label>ผู้สนับสนุนหลัก</label><input placeholder="ถ้ามี"></div>
+  </div>
+  <div class="grid g2"><div class="upload"><b>ตราทีม / โลโก้</b><input type="file" style="margin-top:10px"></div><div class="upload"><b>หนังสือรับรองจากสมาคมกีฬาจังหวัด *</b><input type="file" style="margin-top:10px"></div></div>
+  <div class="note">ขั้นนี้เป็นการสมัครทีมเพื่อเข้าสู่กระบวนการตรวจสอบ ยังไม่ถือว่าได้รับสิทธิ์แข่งขัน</div>
+  <div class="actions"><button class="btn" onclick="toast('บันทึกร่างแล้ว')">บันทึกร่าง</button><button class="btn primary" onclick="toast('ส่งใบสมัครแล้ว');setTimeout(()=>go(2),400)">ส่งใบสมัครทีม</button></div></div>
+  <div class="navfoot"><button class="btn" onclick="go(0)">← ก่อนหน้า</button><button class="btn navnext" onclick="go(2)">ต่อไป →</button></div>
+</section>
+
+<section class="page">
+  <div class="card"><div class="row"><div><div class="ey">APPLICATION STATUS</div><h2>ติดตามสถานะการสมัคร</h2></div><span id="reviewBadge" class="status warn">UNDER REVIEW</span></div>
+  <div class="grid g2"><div class="stat"><b>ราชบุรี ตะกร้อ คลับ</b><div class="muted">จังหวัดราชบุรี • RTL-2026-0012</div></div><div class="stat"><b>หนังสือรับรองจังหวัด</b><div style="margin-top:8px"><span id="docBadge" class="status warn">กำลังตรวจสอบ</span></div></div></div>
+  <div class="actions"><button class="btn" onclick="review('revision')">Demo: ขอแก้ไข</button><button class="btn primary" onclick="review('approved')">Demo: อนุมัติ</button></div>
+  <div id="revision" class="note hidden"><b>REVISION REQUIRED</b><div>กรุณาอัปโหลดหนังสือรับรองฉบับที่มีลายเซ็นและตราประทับครบถ้วน</div></div>
+  <div id="approved" class="note hidden"><b>APPROVED</b><div>ทีมผ่านการตรวจสอบ สามารถเข้าสู่ Club Dashboard ได้</div></div></div>
+  <div class="navfoot"><button class="btn" onclick="go(1)">← ก่อนหน้า</button><button class="btn navnext" onclick="review('approved');go(3)">ต่อไป →</button></div>
+</section>
+
+<section class="page">
+  <div class="sidegrid">
+    <aside class="side"><div class="muted">ทีม</div><h3>ราชบุรี ตะกร้อ คลับ</h3><button class="on">ภาพรวม</button><button>ข้อมูลทีม</button><button onclick="go(4)">นักกีฬาและบุคลากร</button><button>เอกสาร</button><button>สถานะการสมัคร</button></aside>
+    <main>
+      <div class="card"><div class="ey">ROAD TO LEAGUE 2026</div><h2>ยินดีต้อนรับ ราชบุรี ตะกร้อ คลับ</h2><p class="muted">ทีมผ่านการตรวจสอบแล้ว สามารถขึ้นทะเบียนนักกีฬาได้</p><button class="btn primary" onclick="go(4)">ขึ้นทะเบียนนักกีฬา</button></div>
+      <div class="card"><h3>ความคืบหน้า</h3><div class="grid g5"><div class="step done"><b>สมัครทีม</b><div>✓</div></div><div class="step done"><b>ตรวจสิทธิ์</b><div>✓</div></div><div class="step current"><b>นักกีฬา</b><div>กำลังทำ</div></div><div class="step locked"><b>Roster</b><div>🔒</div></div><div class="step locked"><b>Road To</b><div>🔒</div></div></div></div>
+      <div class="grid g3"><div class="stat"><div class="muted">นักกีฬา</div><div style="font-size:28px;font-weight:700">0 / 6</div></div><div class="stat"><div class="muted">บุคลากร</div><div style="font-size:28px;font-weight:700">0</div></div><div class="stat"><div class="muted">เอกสาร</div><div style="font-size:28px;font-weight:700">1 / 1</div></div></div>
+    </main>
+  </div>
+  <div class="navfoot"><button class="btn" onclick="go(2)">← ก่อนหน้า</button><button class="btn navnext" onclick="go(4)">ต่อไป →</button></div>
+</section>
+
+<section class="page">
+  <div class="card"><div class="row"><div><div class="ey">STEP 3 OF 5</div><h2>Player & Official Registration</h2></div><span class="status ok">TEAM APPROVED</span></div>
+  <div class="grid g3"><div class="stat"><div class="muted">ขึ้นทะเบียนแล้ว</div><div id="pc" style="font-size:28px;font-weight:700">0</div></div><div class="stat"><div class="muted">ขั้นต่ำ</div><div style="font-size:28px;font-weight:700">5</div></div><div class="stat"><div class="muted">สูงสุด</div><div style="font-size:28px;font-weight:700">6</div></div></div>
+  <div id="players"></div>
+  <div class="actions"><button class="btn primary" onclick="addPlayer()">+ เพิ่มนักกีฬา Demo</button><button class="btn" onclick="resetPlayers()">ล้างรายชื่อ</button></div></div>
+  <div class="card"><h3>Player Profile</h3><div class="grid g2"><div class="field"><label>ชื่อ–นามสกุล ไทย / อังกฤษ</label><input value="ตัวอย่าง นักกีฬา / Example Player"></div><div class="field"><label>ตำแหน่ง</label><select><option>ตัวเสิร์ฟ</option><option>ตัวชง</option><option>ตัวฟาด</option></select></div><div class="field"><label>วันเดือนปีเกิด</label><input type="date"></div><div class="upload"><b>Profile / Media / Full Body Photo</b></div></div></div>
+  <div class="card"><h3>บุคลากรทีม</h3><div class="grid g3"><div class="step">ผู้จัดการทีม</div><div class="step">ผู้ฝึกสอน</div><div class="step">ผู้ช่วยผู้ฝึกสอน</div></div><div class="note">ครบอย่างน้อย 5 คน ปุ่ม Final Roster จึงจะเปิด</div></div>
+  <div class="navfoot"><button class="btn" onclick="go(3)">← ก่อนหน้า</button><button id="toFinal" class="btn navnext" onclick="go(5)" disabled style="opacity:.4">ต่อไป: Final Roster →</button></div>
+</section>
+
+<section class="page">
+  <div class="card"><div class="row"><div><div class="ey">FINAL ROSTER REVIEW</div><h2>ตรวจสอบและยืนยันรายชื่อ</h2></div><span id="lockBadge" class="status ok">READY TO CONFIRM</span></div>
+  <h3>นักกีฬา</h3><div id="finalPlayers"></div>
+  <div class="card"><h3>บุคลากรทีม</h3><div class="grid g3"><div class="stat">ผู้จัดการทีม<br><b>สมชาย ตัวอย่าง</b></div><div class="stat">ผู้ฝึกสอน<br><b>ประวิทย์ ตัวอย่าง</b></div><div class="stat">ผู้ช่วยผู้ฝึกสอน<br><b>ณรงค์ ตัวอย่าง</b></div></div></div>
+  <div class="card"><h3>เอกสาร</h3><div class="grid g2"><div class="step done">หนังสือรับรอง ✓</div><div class="step done">ข้อมูลนักกีฬา ✓</div><div class="step done">Consent ✓</div><div class="step done">บุคลากรทีม ✓</div></div></div>
+  <div class="note"><label style="font-weight:400"><input id="agree" type="checkbox" style="width:auto"> ยืนยันว่าข้อมูลถูกต้อง และเข้าใจว่าหลัง Confirm Roster จะไม่สามารถแก้ไขเองได้</label></div>
+  <div class="actions"><button id="confirm" class="btn primary" onclick="confirmRoster()">CONFIRM ROAD TO ROSTER</button></div>
+  <div id="locked" class="card hidden" style="background:#eef8f1"><h3>✓ ROSTER LOCKED</h3><p class="muted">รายชื่อถูกล็อกและส่งเข้าสู่ฝ่ายจัดการแข่งขันแล้ว</p><button class="btn" onclick="toast('การแก้ไขหลังล็อกต้องส่งคำขอให้ Admin อนุมัติ')">ขอแก้ไข Roster</button></div></div>
+  <div class="navfoot"><button class="btn" onclick="go(4)">← ก่อนหน้า</button><button class="btn" onclick="go(0)">กลับหน้าแรก</button></div>
+</section>
+
+<div id="toast" class="hidden"></div>
+</div>
+<script>
+const pages=[...document.querySelectorAll('.page')], tabs=[...document.querySelectorAll('#tabs button')];let ps=[];
+function go(i){pages.forEach((p,j)=>p.classList.toggle('on',j===i));tabs.forEach((b,j)=>b.classList.toggle('on',j===i));if(i===5)finalRender();scrollTo({top:0,behavior:'smooth'})}
+tabs.forEach((b,i)=>b.onclick=()=>go(i));
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.add('hidden'),1800)}
+function review(x){let b=document.getElementById('reviewBadge'),d=document.getElementById('docBadge'),r=document.getElementById('revision'),a=document.getElementById('approved');r.classList.add('hidden');a.classList.add('hidden');if(x==='revision'){b.textContent='REVISION REQUIRED';b.className='status danger';d.textContent='ต้องแก้ไข';d.className='status danger';r.classList.remove('hidden')}else{b.textContent='APPROVED';b.className='status ok';d.textContent='APPROVED';d.className='status ok';a.classList.remove('hidden')}}
+const names=[['กิตติศักดิ์ ตัวอย่าง','ตัวเสิร์ฟ'],['ธนภัทร ตัวอย่าง','ตัวชง'],['พงศกร ตัวอย่าง','ตัวฟาด'],['นภัส ตัวอย่าง','อเนกประสงค์'],['ธีรภัทร์ ตัวอย่าง','ตัวฟาด'],['วีรภัทร ตัวอย่าง','ตัวเสิร์ฟ']];
+function addPlayer(){if(ps.length>=6)return toast('ครบ 6 คนแล้ว');ps.push(names[ps.length]);render()}
+function resetPlayers(){ps=[];render()}
+function render(){let box=document.getElementById('players');box.innerHTML='';ps.forEach((p,i)=>box.innerHTML+=`<div class="player"><div><b>${i+1}. ${p[0]}</b><div class="muted">${p[1]}</div></div><span class="status">DRAFT</span></div>`);if(!ps.length)box.innerHTML='<div class="upload" style="margin-top:12px">ยังไม่มีนักกีฬา</div>';document.getElementById('pc').textContent=ps.length;let n=document.getElementById('toFinal');n.disabled=ps.length<5;n.style.opacity=ps.length<5?'.4':'1'}
+function finalRender(){if(ps.length<5){ps=names.slice(0,6);render()}let box=document.getElementById('finalPlayers');box.innerHTML='';ps.forEach((p,i)=>box.innerHTML+=`<div class="player"><div><b>${i+1}. ${p[0]}</b><div class="muted">${p[1]}</div></div><span class="status ok">APPROVED</span></div>`)}
+function confirmRoster(){if(!document.getElementById('agree').checked)return toast('กรุณาติ๊กยืนยันก่อน');document.getElementById('confirm').disabled=true;document.getElementById('confirm').style.opacity='.45';document.getElementById('lockBadge').textContent='ROSTER LOCKED';document.getElementById('locked').classList.remove('hidden');toast('ยืนยัน Roster สำเร็จ')}
+render();
+</script>
+</body></html>
